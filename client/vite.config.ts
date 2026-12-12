@@ -68,7 +68,8 @@ export default defineConfig(({ mode }) => {
             {
               urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com',
               handler: 'StaleWhileRevalidate',
-              options: { cacheName: 'google-fonts-css' },
+              // Only a CORS copy (index.html asks with `crossorigin`): an opaque one is refused under COEP.
+              options: { cacheName: 'google-fonts-css', cacheableResponse: { statuses: [200] } },
             },
             {
               urlPattern: ({ url }) => url.origin === 'https://fonts.gstatic.com',

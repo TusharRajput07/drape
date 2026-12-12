@@ -319,7 +319,7 @@ The prototype is the visual reference. These are the rules to keep.
   - Wishlist summary.
 - Data: `GET /stats?category=`. The last answer stays on screen while another chip loads.
 - Charts are plain SVG/CSS (no chart library). Slices and bars show a tooltip on hover or tap ("Navy: 3 items (25%)").
-- Most styled reads "Navy top" (colour + category) and "In 3 outfits and 1 look". The palette card says "Mostly neutrals (N%). One bold piece would add range." at 60% or more, else "A good mix: N% neutrals, the rest colour.".
+- Most styled reads "Navy top" (colour + category) and "In 3 outfits and 1 look" (a zero part is left out: "In 1 outfit"). The palette card says "Mostly neutrals (N%). One bold piece would add range." at 60% or more, else "A good mix: N% neutrals, the rest colour.".
 - "See them" opens Home on All with only the *not in any outfit* filter on.
 
 ### 6.11 Settings

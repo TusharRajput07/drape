@@ -93,7 +93,7 @@ export async function remove(userId: string, id: string): Promise<void> {
   if (items > 0) {
     throw new AppError(
       'SUBCATEGORY_IN_USE',
-      `"${current.name}" still has ${items} ${items === 1 ? 'item' : 'items'}. Move or delete them first.`,
+      `"${current.name}" still has ${items} ${items === 1 ? 'item' : 'items'}. Move or delete ${items === 1 ? 'it' : 'them'} first.`,
       409,
       { items },
     );

@@ -218,8 +218,14 @@ function StatsCards({ stats, tab, onTab, onOpenItem }: CardsProps) {
                 {mostStyled.item.color.name} {ONE[mostStyled.item.category.slug].toLowerCase()}
               </b>
               <span className="block text-[13px] text-muted">
-                In {plural(mostStyled.outfits, 'outfit', 'outfits')} and{' '}
-                {plural(mostStyled.looks, 'look', 'looks')}
+                {/* "In 1 outfit", not "In 1 outfit and 0 looks" */}
+                In{' '}
+                {[
+                  mostStyled.outfits > 0 && plural(mostStyled.outfits, 'outfit', 'outfits'),
+                  mostStyled.looks > 0 && plural(mostStyled.looks, 'look', 'looks'),
+                ]
+                  .filter(Boolean)
+                  .join(' and ')}
               </span>
             </span>
           </button>

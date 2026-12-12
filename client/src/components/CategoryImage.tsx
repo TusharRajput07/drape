@@ -26,10 +26,13 @@ const ICONS = {
 
 type Props = { slug: CategorySlug | 'all'; className?: string };
 
+// Photos that failed to load: asked for once per page load, so every tab row doesn't request the 404 again.
+const missingPhotos = new Set<string>();
+
 // The fixed tab image in a soft circle (03 §6.2). Shows a line icon until the owner's photo is in
 // public/categories/<slug>.webp.
 export function CategoryImage({ slug, className }: Props) {
-  const [missing, setMissing] = useState(false);
+  const [missing, setMissing] = useState(() => missingPhotos.has(slug));
   const Icon = ICONS[slug];
   return (
     <span
@@ -45,7 +48,10 @@ export function CategoryImage({ slug, className }: Props) {
           src={`/categories/${slug}.webp`}
           alt=""
           className="size-[74%] object-contain"
-          onError={() => setMissing(true)}
+          onError={() => {
+            missingPhotos.add(slug);
+            setMissing(true);
+          }}
         />
       )}
     </span>

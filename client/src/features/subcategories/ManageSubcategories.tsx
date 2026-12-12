@@ -143,7 +143,7 @@ function SubcategoryForm({ target, onClose }: { target: Target; onClose: () => v
 
   const askDelete = () => {
     if (!subcategory) return;
-    const message = `"${subcategory.name}" still has ${items(count)}. Move or delete them first.`;
+    const message = `"${subcategory.name}" still has ${items(count)}. Move or delete ${count === 1 ? 'it' : 'them'} first.`;
     if (count > 0) return setBlocked(message);
     remove.mutate(subcategory.id, {
       onSuccess: () => {

@@ -16,8 +16,8 @@ export function OutfitFigure({ outfit, className }: { outfit: Outfit; className?
         className,
       )}
     >
-      <Slot item={outfit.top} className="relative z-[2] flex-[0_0_34%]" />
-      <Slot item={outfit.bottom} className="relative z-[1] -mt-[1%] flex-[0_0_48%]" />
+      <Slot item={outfit.top} className="z-[2] flex-[0_0_34%]" />
+      <Slot item={outfit.bottom} className="z-[1] -mt-[1%] flex-[0_0_48%]" />
       <Slot item={outfit.shoes} className="flex-[0_0_15%]" imgClassName="max-w-[52%]" />
       {shown.length > 0 && (
         <div className="absolute top-2.5 right-2 z-[3] flex flex-col gap-1.5">
@@ -49,14 +49,19 @@ function Slot({
   className: string;
   imgClassName?: string;
 }) {
+  // The photo is placed absolutely so it can never grow past its slot: a tall photo used to
+  // spill over the next slot and hide the shoes.
   return (
-    <div className={cn('grid min-h-0 w-full place-items-center', className)}>
+    <div className={cn('relative min-h-0 w-full', className)}>
       {item && (
         <img
           src={item.image.url}
           alt=""
           loading="lazy"
-          className={cn('max-h-full max-w-full object-contain', imgClassName)}
+          className={cn(
+            'absolute inset-0 m-auto max-h-full max-w-full object-contain',
+            imgClassName,
+          )}
         />
       )}
     </div>

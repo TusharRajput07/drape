@@ -105,7 +105,7 @@ export function AddLinkForm() {
             setValue(e.target.value);
             setError(null);
           }}
-          className="h-[46px] min-w-0 flex-1 rounded-full border border-border bg-background px-[18px] text-base outline-none placeholder:text-muted focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent aria-invalid:border-danger"
+          className="h-[46px] min-w-0 flex-1 rounded-full border border-border bg-background px-[18px] text-base outline-none placeholder:text-muted focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-0 focus-visible:outline-accent aria-invalid:border-danger"
         />
         <Button type="submit" className="h-[46px]">
           Add
